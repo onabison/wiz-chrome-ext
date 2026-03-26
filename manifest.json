@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "Zen Reader",
+  "name": "Zendesk Image Fixer",
   "version": "1.0",
-  "description": "A simple extension to clean up articles for better reading.",
+  "description": "Fixes broken Zendesk image links with one click.",
   "permissions": [
     "scripting",
-    "storage",
     "activeTab"
   ],
   "action": {

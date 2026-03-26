@@ -31,7 +31,7 @@ function applyTheme(theme) {
   const themes = {
     light: { bg: '#f9f9f9', text: '#333' },
     dark: { bg: '#1e1e1e', text: '#e0e0e0' },
-    sepia: { bg: '#f4e8d1', text: '#5b4636' }
+    sepia: { bg: '#f4e8d1', text: '#5b4636' },
   };
 
   const selectedTheme = themes[theme];
@@ -61,21 +61,24 @@ document.addEventListener('DOMContentLoaded', () => {
   cleanBtn.addEventListener('click', async () => {
     const tab = await getCurrentTab();
     if (tab) {
-      chrome.scripting.executeScript({
-        target: { tabId: tab.id },
-        function: activateZenMode
-      }, () => {
-        // After cleaning, apply the stored theme
-        chrome.storage.sync.get(['zen_reader_theme'], (result) => {
-          if (result.zen_reader_theme) {
-            chrome.scripting.executeScript({
-              target: { tabId: tab.id },
-              function: applyTheme,
-              args: [result.zen_reader_theme]
-            });
-          }
-        });
-      });
+      chrome.scripting.executeScript(
+        {
+          target: { tabId: tab.id },
+          function: activateZenMode,
+        },
+        () => {
+          // After cleaning, apply the stored theme
+          chrome.storage.sync.get(['zen_reader_theme'], (result) => {
+            if (result.zen_reader_theme) {
+              chrome.scripting.executeScript({
+                target: { tabId: tab.id },
+                function: applyTheme,
+                args: [result.zen_reader_theme],
+              });
+            }
+          });
+        }
+      );
     }
   });
 
@@ -86,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
         chrome.scripting.executeScript({
           target: { tabId: tab.id },
           function: applyTheme,
-          args: [theme]
+          args: [theme],
         });
       }
     };
@@ -104,4 +107,3 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 });
-

@@ -1,23 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Zen Reader</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>Zendesk Image Fixer</title>
+  <style>
+    body {
+      width: 200px;
+      font-family: sans-serif;
+      text-align: center;
+      padding: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    #status {
+        margin-top: 10px;
+        font-size: 12px;
+        color: #333;
+    }
+  </style>
 </head>
 <body>
-  <div class="container">
-    <h2>Zen Reader</h2>
-    <p>Clean up the page for a better reading experience.</p>
-    <button id="clean-btn">Activate Zen Mode</button>
-    <hr>
-    <h3>Theme</h3>
-    <div class="theme-buttons">
-      <button id="light-theme-btn">Light</button>
-      <button id="dark-theme-btn">Dark</button>
-      <button id="sepia-theme-btn">Sepia</button>
-    </div>
-    <button id="reset-btn">Reset Page</button>
-  </div>
+  <h3>Zendesk Image Fixer</h3>
+  <button id="fix-btn">Fix Images</button>
+  <div id="status"></div>
   <script src="popup.js"></script>
 </body>
 </html>
